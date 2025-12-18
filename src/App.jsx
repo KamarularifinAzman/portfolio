@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Download, Mail, Linkedin, ExternalLink, ChevronRight, Code, Database, Shield, BarChart, Zap, Users, Award, Briefcase, GraduationCap } from 'lucide-react';
-import './app.css';
-
+import './App.css'; 
 
 const Portfolio = () => {
   const [activeSection, setActiveSection] = useState('home');

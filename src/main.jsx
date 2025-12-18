@@ -1,7 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
-import './index.css'  // Changed from App.css to index.css
+import './App.css'  // Changed to App.css (has Tailwind)
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
