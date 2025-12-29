@@ -2704,12 +2704,12 @@ const SkillsSection = () => (
               <Linkedin className="w-6 h-6" style={{ color: colors.primary }} />
             </div>
             <h3 className="font-bold mb-2" style={{ color: colors.dark }}>Professional Profile</h3>
-            <a href="https://linkedin.com/kamarularifin-azman" target="_blank" rel="noopener noreferrer" 
+            <a href="https://www.linkedin.com/in/kamarularifin-azman/" target="_blank" rel="noopener noreferrer" 
               className="block mb-2 hover:underline" style={{ color: colors.primary }}>
               linkedin.com/kamarularifin-azman
             </a>
             <div className="mt-4 pt-4 border-t" style={{ borderColor: colors.border }}>
-              <a href="https://linkedin.com/kamarularifin-azman" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.linkedin.com/in/kamarularifin-azman/" target="_blank" rel="noopener noreferrer"
                 className="block w-full px-4 py-2 text-sm font-medium rounded-lg text-center transition-all hover:shadow-sm"
                 style={{ backgroundColor: colors.dark, color: 'white' }}>
                 View Profile
@@ -2758,7 +2758,7 @@ const SkillsSection = () => (
             <a href="mailto:kamarularifin.azman@icloud.com" className="flex items-center gap-2 hover:text-white transition-colors">
               <Mail className="w-4 h-4" /> <span>Email</span>
             </a>
-            <a href="https://linkedin.com/kamarularifin-azman" target="_blank" rel="noopener noreferrer"
+            <a href="https://www.linkedin.com/in/kamarularifin-azman/" target="_blank" rel="noopener noreferrer"
               className="flex items-center gap-2 hover:text-white transition-colors">
               <Linkedin className="w-4 h-4" /> <span>LinkedIn</span>
             </a>
