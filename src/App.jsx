@@ -347,21 +347,21 @@ const Portfolio = () => {
       // Assets (from second code)
       assets: {
           images: [
-        "/src/files/Screenshot 2025-12-24 141837.png",
-        "/src/files/Screenshot 2025-12-24 142024.png",
-        "/src/files/Screenshot 2025-12-24 142550.png",
-        "/src/files/Screenshot 2025-12-24 142641.png",
-        "/src/files/Screenshot 2025-12-24 143543.png",
-        "/src/files/Screenshot 2025-12-24 143612.png",
-        "/src/files/Screenshot 2025-12-24 155130.png",
-        "/src/files/Screenshot 2025-12-24 155913.png",
-        "/src/files/Screenshot 2025-12-24 160242.png",
-        "/src/files/Screenshot 2025-12-26 172057.png",
-        "/src/files/Screenshot 2025-12-26 172129.png",
-        "/src/files/Screenshot 2025-12-26 172226.png"
+        "/files/Screenshot 2025-12-24 141837.png",
+        "/files/Screenshot 2025-12-24 142024.png",
+        "/files/Screenshot 2025-12-24 142550.png",
+        "/files/Screenshot 2025-12-24 142641.png",
+        "/files/Screenshot 2025-12-24 143543.png",
+        "/files/Screenshot 2025-12-24 143612.png",
+        "/files/Screenshot 2025-12-24 155130.png",
+        "/files/Screenshot 2025-12-24 155913.png",
+        "/files/Screenshot 2025-12-24 160242.png",
+        "/files/Screenshot 2025-12-26 172057.png",
+        "/files/Screenshot 2025-12-26 172129.png",
+        "/files/Screenshot 2025-12-26 172226.png"
       ],
         documents: [
-          { name: "Roadmap to 4.0.pptx", icon: Presentation, size: "4.3 MB", link: "/src/files/20240222_ContravesExtranetSolutions.pdf" }
+          { name: "Roadmap to 4.0.pptx", icon: Presentation, size: "4.3 MB", link: "/files/20240222_ContravesExtranetSolutions.pdf" }
         ]
       }
     },
@@ -435,11 +435,11 @@ const Portfolio = () => {
 
       assets: {
         images: [
-        "/src/files/Picture_1.png",
-        "/src/files/Picture 2.png",
-        "/src/files/Picture 3.png",
-        "/src/files/Picture 4.png",
-        "/src/files/Picture 5.png"
+        "/files/Picture_1.png",
+        "/files/Picture 2.png",
+        "/files/Picture 3.png",
+        "/files/Picture 4.png",
+        "/files/Picture 5.png"
       ]
       }
     },
@@ -517,17 +517,17 @@ const Portfolio = () => {
       assets: {
         images: [
           "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80",
-        "/src/files/Screenshot 2025-12-24 at 5.16.27 PM.png",
-        "/src/files/Screenshot 2025-12-24 at 4.48.04 PM.png",
-        "/src/files/Screenshot 2025-12-24 at 4.48.26 PM.png",
-        "/src/files/Screenshot 2025-12-24 at 4.48.31 PM.png",
-        "/src/files/Screenshot 2025-12-24 at 4.48.36 PM.png",
-        "/src/files/Picture 6.png",
-        "/src/files/Picture 7.png",
-        "/src/files/Picture 8.png"
+        "/files/Screenshot 2025-12-24 at 5.16.27 PM.png",
+        "/files/Screenshot 2025-12-24 at 4.48.04 PM.png",
+        "/files/Screenshot 2025-12-24 at 4.48.26 PM.png",
+        "/files/Screenshot 2025-12-24 at 4.48.31 PM.png",
+        "/files/Screenshot 2025-12-24 at 4.48.36 PM.png",
+        "/files/Picture 6.png",
+        "/files/Picture 7.png",
+        "/files/Picture 8.png"
         ],
         documents: [
-          { name: "DFP MPO Website.pdf", icon: FileText, size: "4.5 MB", link: "/src/files/0804 DFPXMPO-Website.pdf" }
+          { name: "DFP MPO Website.pdf", icon: FileText, size: "4.5 MB", link: "/files/0804 DFPXMPO-Website.pdf" }
         ]
       }
     },
@@ -604,11 +604,11 @@ const Portfolio = () => {
 
       assets: {
         images: [
-          "/src/files/UAUC22.mov",
-          "/src/files/Screen Shot 2015-08-21 at 9.42.08 AM.png"
+          "/files/UAUC22.mov",
+          "/files/Screen Shot 2015-08-21 at 9.42.08 AM.png"
         ],
         documents: [
-          { name: "Record Management Closing Report.pdf", icon: FileText, size: "2.8 MB", link: "/src/files/LMC240316_Record Managment Closing Report.pdf" }
+          { name: "Record Management Closing Report.pdf", icon: FileText, size: "2.8 MB", link: "/files/LMC240316_Record Managment Closing Report.pdf" }
         ]
       }
     },
@@ -680,14 +680,14 @@ const Portfolio = () => {
 
       assets: {
         images: [
-          "/src/files/Screenshot 2025-12-24 at 3.19.20 PM.png",
-        "/src/files/02  Landing Page of WB.png",
-        "/src/files/Screenshot 2025-12-24 at 3.47.02 PM.png",
-        "/src/files/Screenshot 2025-12-24 at 3.48.30 PM.png",
-        "/src/files/Screenshot 2025-12-26 at 10.00.19 PM.png"
+          "/files/Screenshot 2025-12-24 at 3.19.20 PM.png",
+        "/files/02  Landing Page of WB.png",
+        "/files/Screenshot 2025-12-24 at 3.47.02 PM.png",
+        "/files/Screenshot 2025-12-24 at 3.48.30 PM.png",
+        "/files/Screenshot 2025-12-26 at 10.00.19 PM.png"
         ],
         documents: [
-          { name: "Record Management Closing Report.pdf", icon: FileText, size: "2.8 MB", link: "/src/files/LMC240316_Record Managment Closing Report.pdf" }
+          { name: "Record Management Closing Report.pdf", icon: FileText, size: "2.8 MB", link: "/files/LMC240316_Record Managment Closing Report.pdf" }
         ]
       }
     },
@@ -759,12 +759,12 @@ const Portfolio = () => {
 
       assets: {
         images: [
-          "/src/files/Screenshot 2025-12-26 at 5.33.01 PM.png",
-        "/src/files/Screenshot 2025-12-26 at 9.36.55 PM.png",
-        "/src/files/Screenshot 2025-12-26 at 9.37.07 PM.png",
-        "/src/files/Screenshot 2025-12-26 at 9.37.12 PM.png",
-        "/src/files/Screenshot 2025-12-26 at 9.43.34 PM.png",
-        "/src/files/Screenshot 2025-12-26 at 9.43.41 PM.png",
+          "/files/Screenshot 2025-12-26 at 5.33.01 PM.png",
+        "/files/Screenshot 2025-12-26 at 9.36.55 PM.png",
+        "/files/Screenshot 2025-12-26 at 9.37.07 PM.png",
+        "/files/Screenshot 2025-12-26 at 9.37.12 PM.png",
+        "/files/Screenshot 2025-12-26 at 9.43.34 PM.png",
+        "/files/Screenshot 2025-12-26 at 9.43.41 PM.png",
         ]
       }
     },
@@ -832,8 +832,8 @@ const Portfolio = () => {
 
       assets: {
         images: [
-          "/src/files/Screenshot 2025-12-26 at 10.02.21 PM.png",
-          "/src/files/Screenshot 2025-12-26 at 10.02.27 PM.png"
+          "/files/Screenshot 2025-12-26 at 10.02.21 PM.png",
+          "/files/Screenshot 2025-12-26 at 10.02.27 PM.png"
         ]
       }
     }
