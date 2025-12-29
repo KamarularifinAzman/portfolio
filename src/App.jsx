@@ -604,7 +604,7 @@ const Portfolio = () => {
 
       assets: {
         images: [
-          "/files/UAUC22.mov",
+          "/files/UAUC22.gif",
           "/files/Screen Shot 2015-08-21 at 9.42.08 AM.png"
         ],
         documents: [
