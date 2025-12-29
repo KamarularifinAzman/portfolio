@@ -435,7 +435,7 @@ const Portfolio = () => {
 
       assets: {
         images: [
-        "/src/files/Picture 1.png",
+        "/src/files/Picture_1.png",
         "/src/files/Picture 2.png",
         "/src/files/Picture 3.png",
         "/src/files/Picture 4.png",
