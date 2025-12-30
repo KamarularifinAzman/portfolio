@@ -330,10 +330,10 @@ const Portfolio = () => {
       ],
       
       // Technologies Used (from both)
-      technologies: ["Windows Server 2016", "Hyper-V", "VMware", "Apache", "Docker", "PHP", "PowerShell", "MariaDB/MySQL", "NoSQL", "Redis", "SAP ECC 6.0", "S/4HANA", "IoT", "Machine Learning", "APIs", "HTTPS/TLS", "Token-based Authentication", "RBAC", "Firewall", "DNS", "TCP/IP"],
+      technologies: ["Windows Server 2016", "Hyper-V", "VMware", "Apache", "Docker", "PHP", "PowerShell", "MariaDB/MySQL", "NoSQL", "Redis", "SAP ECC 6.0", "S/4HANA", "IoT", "Machine Learning", "APIs", "HTTPS/TLS", "Token-based Authentication", "RBAC", "Firewall", "DNS", "TCP/IP", "NSLog", "Uptime Monitor"],
       
       // Framework Standard Compliance (from first code)
-      frameworks: ["PDPA (Malaysia)", "ASEAN Data Privacy", "GDPR (EU)", "BDSG (Germany)", "APPI (Japan)", "UAE FDL", "CCPA (USA)", "ISO 27001", "ISO 9001", "NIST Cybersecurity"],
+      frameworks: ["PDPA (Malaysia)", "ASEAN Data Privacy", "GDPR (EU)", "BDSG (Germany)", "APPI (Japan)", "UAE FDL", "CCPA (USA)", "ISO 27001", "ISO 9001", "NIST Cybersecurity", "Act 854 - Cybersecurity", "Act 562 - Digital Signature Act", "Act 658 - Electronic Commerce Act 2006", "NIS2"],
       
       // Project Impact Metrics (from both)
       metrics: {
@@ -418,7 +418,7 @@ const Portfolio = () => {
         "Created validated predictive models demonstrating high accuracy for energy market forecasting"
       ],
       
-      technologies: ["Python 3.x", "TensorFlow", "Keras", "NumPy", "Pandas", "Scikit-learn", "Matplotlib", "MATLAB", "Git", "Azure", "AWS", "SQL"],
+      technologies: ["Spyder 8", "MongoDB", "Python 3.x", "TensorFlow", "Keras", "NumPy", "Pandas", "Scikit-learn", "Matplotlib", "MATLAB", "Git", "Azure", "NoSQL", "tqdm", "cbc"],
       
       frameworks: ["CRISP-DM", "TensorFlow Extended (TFX)", "MLflow", "Kubeflow"],
       
@@ -619,7 +619,7 @@ const Portfolio = () => {
       year: "2012-2016",
       company: "Global Energy Corporation",
       role: "Project Manager & Technology Capability Lead",
-      duration: "4 years",
+      duration: "2012-2016 (4+ years)",
       subtitle: "Enterprise Architecture & Governance Platform",
       
       problemFraming: {
@@ -1128,7 +1128,7 @@ const ProjectModalContent = ({ project }) => (
             <p style={{ color: colors.textPrimary }}>{project.problemFraming.systemicInsight}</p>
           </div>
           <div>
-            <div className="text-sm font-medium mb-1" style={{ color: colors.textSecondary }}>Universal Relevance</div>
+            <div className="text-sm font-medium mb-1" style={{ color: colors.textSecondary }}>Relevance</div>
             <p style={{ color: colors.textPrimary }}>{project.problemFraming.universalRelevance}</p>
           </div>
         </div>
@@ -1382,7 +1382,10 @@ const SpiderChart = () => {
       return ['Digital', 'Transformation'];
     } else if (label === 'Project Management') {
       return ['Project', 'Management'];
+    } else if (label === 'Web Administration') {
+      return ['Web &', 'Administration'];
     }
+
 
     for (let i = 0; i < words.length; i += maxWordsPerLine) {
       lines.push(words.slice(i, i + maxWordsPerLine).join(' '));
@@ -1392,13 +1395,13 @@ const SpiderChart = () => {
   }
 
   const labels = skillsData.categories.map((category, index) => {
-    const coord = getCoordinates(101, index, labelRadius);
+    const coord = getCoordinates(101.5, index, labelRadius);
     const lines = splitLabelIntoLines(category);
     const isMultiLine = lines.length > 1;
     
     const textAnchor = 
-      coord.x > center + 20 ? 'start' : 
-      coord.x < center - 20 ? 'end' : 'middle';
+      coord.x > center + 10 ? 'start' : 
+      coord.x < center - 10 ? 'end' : 'middle';
     
     const dominantBaseline = 'middle';
     const fontSize = chartSize <= 220 ? '9px' : '10px';
@@ -1475,32 +1478,30 @@ const SpiderChart = () => {
   ));
 
   const dataPoints = skillsData.values.map((value, index) => {
-    const coord = getCoordinates(value, index);
-    return (
-      <g key={index}>
-        <circle
-          cx={coord.x}
-          cy={coord.y}
-          r="3"
-          fill={colors.primary}
-          stroke="white"
-          strokeWidth="1.5"
-        />
-        <text
-          x={coord.x + 9}
-          y={coord.y - 10}
-          textAnchor="middle"
-          style={{ 
-            fontSize: '9px', 
-            fontWeight: 'bold',
-            fill: colors.primary
-          }}
-        >
-          {value}%
-        </text>
-      </g>
-    );
-  });
+  const { x, y, angle } = getCoordinates(75, index, radius * 0.55);
+
+  const textAnchor =
+    Math.cos(angle) > 0.1 ? 'start' :
+    Math.cos(angle) < -0.1 ? 'end' : 'middle';
+
+  return (
+    <g key={index}>
+      <text
+        x={x}
+        y={y}
+        textAnchor={textAnchor}
+        dominantBaseline="middle"
+        style={{
+          fontSize: '10px',
+          fontWeight: 600,
+          fill: colors.primary
+        }}
+      >
+        {value}%
+      </text>
+    </g>
+  );
+});
 
   return (
     <div className="bg-white rounded-xl p-4 sm:p-6 border" 
