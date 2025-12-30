@@ -500,7 +500,7 @@ const Portfolio = () => {
         "Maintained zero operational disruption throughout COVID-19 pandemic"
       ],
       
-      technologies: ["Microsoft Azure", "Amazon Web Services (AWS)", "Microsoft Power Apps", "Microsoft Teams", "WordPress", "HTML5", "CSS3", "JavaScript", "Payment Gateway", "Live Streaming"],
+      technologies: ["Windows Server", "Microsoft Power Apps", "Microsoft Teams", "WordPress", "HTML5", "CSS3", "JavaScript", "Payment Gateway", "Live Streaming"],
       
       metrics: {
         costSaving: "99.99894% (RM 2M+ annually)",
