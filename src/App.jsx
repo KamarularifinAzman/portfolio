@@ -605,7 +605,8 @@ const Portfolio = () => {
       assets: {
         images: [
           "/files/UAUC22.gif",
-          "/files/Screen Shot 2015-08-21 at 9.42.08 AM.png"
+          "/files/Screen Shot 2015-08-21 at 9.42.08 AM.png",
+          "/files/Screenshot 2025-12-31 at 9.34.03 AM.jpg"
         ],
         documents: [
           { name: "Record Management Closing Report.pdf", icon: FileText, size: "2.8 MB", link: "/files/LMC240316_Record Managment Closing Report.pdf" }
@@ -833,8 +834,8 @@ const Portfolio = () => {
       assets: {
         images: [
           "/files/Screenshot 2025-12-26 at 10.02.21 PM.png",
-          "/files/Screenshot 2025-12-26 at 10.02.27 PM.png",
-          "/files/Screenshot 2025-12-31 at 9.34.03 AM.jpg"
+          "/files/Screenshot 2025-12-26 at 10.02.27 PM.png"
+          
         ]
       }
     }
