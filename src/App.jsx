@@ -439,7 +439,9 @@ const Portfolio = () => {
         "/files/Picture 2.png",
         "/files/Picture 3.png",
         "/files/Picture 4.png",
-        "/files/Picture 5.png"
+        "/files/Picture 5.png",
+        "/files/Grad.jpg",
+        "/files/Award.jpg"
       ]
       }
     },
