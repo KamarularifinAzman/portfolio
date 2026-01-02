@@ -1,4 +1,6 @@
+//src/App,jsx
 import React, { useState, useEffect, useRef } from 'react';
+
 import { 
   ArrowUp, Menu, X, Download, Mail, Linkedin, ExternalLink, ChevronRight, 
   Code, Database, Shield, BarChart, Zap, Users, Award, Briefcase, 
@@ -8,6 +10,572 @@ import {
   ChevronLeft, ChevronDown, Eye, Maximize2, Minimize2, Home,
   GitBranch, BookOpen, ArrowRight, Filter, Search
 } from 'lucide-react';
+
+if (typeof window !== 'undefined') {
+  // Add debugging for cookie consent
+  window.debugCookieConsent = () => {
+    console.log('CookieConsent debug:');
+    console.log('- window.CookieConsent:', window.CookieConsent);
+    console.log('- window.cookieConsentReady:', window.cookieConsentReady);
+    console.log('- Cookie consent elements:', {
+      settingsBtn: document.querySelector('[data-cc="c-settings"]'),
+      prefBtn: document.querySelector('[data-cc="show-preferences-modal"]'),
+      consentModal: document.querySelector('.cc--show'),
+      prefModal: document.querySelector('.pm--show')
+    });
+  };
+}
+
+// Replace the entire CookieConsentBanner component with this fixed version
+const CookieConsentBanner = () => {
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    // Check if already loaded
+    if (window.CookieConsent) {
+      setIsReady(true);
+      return;
+    }
+
+    // Dynamically load the cookieconsent library
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.umd.js';
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    
+    script.onload = () => {
+      // Wait a bit for the library to fully initialize
+      setTimeout(() => {
+        if (window.CookieConsent) {
+          initializeCookieConsent();
+          setIsReady(true);
+          // Set a global flag for other components to check
+          window.cookieConsentReady = true;
+        }
+      }, 100);
+    };
+
+    script.onerror = (error) => {
+      console.error('Failed to load cookie consent library:', error);
+    };
+
+    document.head.appendChild(script);
+
+    // Load CSS
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.css';
+    link.crossOrigin = 'anonymous';
+    document.head.appendChild(link);
+
+    // Add custom CSS for better styling
+    const style = document.createElement('style');
+    style.textContent = `
+      :root {
+        --cc-bg: #ffffff;
+        --cc-text: #1e293b;
+        --cc-btn-primary-bg: #1e40af;
+        --cc-btn-primary-hover-bg: #1e3a8a;
+        --cc-btn-secondary-bg: #e2e8f0;
+        --cc-btn-secondary-hover-bg: #cbd5e1;
+        --cc-toggle-on-bg: #1e40af;
+        --cc-cookie-category-block-bg: #f8fafc;
+        --cc-overlay-bg: rgba(0, 0, 0, 0.7);
+        --cc-webkit-scrollbar-bg: #f1f5f9;
+        --cc-webkit-scrollbar-thumb-bg: #cbd5e1;
+      }
+      
+      #cc-main .cm {
+        border-radius: 12px;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+      
+      #cc-main .pm {
+        border-radius: 12px;
+        max-width: 600px;
+      }
+      
+      #cc-main .pm__badge {
+        background: #dcfce7;
+        color: #166534;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      
+      #cc-main .cc__link {
+        color: #1e40af;
+        text-decoration: underline;
+        font-weight: 500;
+      }
+      
+      #cc-main .cc__link:hover {
+        color: #1e3a8a;
+      }
+      
+      #cc-main button {
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+      }
+      
+      #cc-main button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+      #cc-main .cc__description,
+      #cc-main .pm__section-desc,
+      #cc-main .pm__section-desc p,
+      #cc-main .pm__section-desc li {
+            text-align: justify;
+            text-justify: inter-word;
+    }
+    `;
+    document.head.appendChild(style);
+
+    const initializeCookieConsent = () => {
+      if (!window.CookieConsent) return;
+
+      window.CookieConsent.run({
+        guiOptions: {
+          consentModal: {
+            layout: "box wide",
+            position: "bottom right"
+          },
+          preferencesModal: {
+            layout: "box",
+            position: "right",
+            equalWeightButtons: true,
+            flipButtons: false
+          }
+        },
+
+        
+        categories: {
+          necessary: {
+            readOnly: true,
+            enabled: true
+          },
+          analytics: {
+            enabled: false,
+            readOnly: false
+          }
+        },
+
+        language: {
+          default: "en",
+          autoDetect: "browser",
+          translations: {
+            en: {
+              consentModal: {
+                title: "🍪 We value your privacy",
+                description: "This website uses cookies to enhance your experience and analyse site traffic. We respect your privacy and give you full control over your data. <strong>No marketing or advertising cookies are used.</strong>",
+                acceptAllBtn: "Accept all",
+                acceptNecessaryBtn: "Reject all",
+                showPreferencesBtn: "Manage preferences",
+                footer: '<a href="#privacy" class="cc__link" id="open-privacy-modal">Privacy Policy</a>'
+              },
+              preferencesModal: {
+                title: "Cookie Preferences Center",
+                acceptAllBtn: "Accept all",
+                acceptNecessaryBtn: "Reject all",
+                savePreferencesBtn: "Save my preferences",
+                closeIconLabel: "Close",
+                serviceCounterLabel: "Service|Services",
+                sections: [
+                  {
+                    title: "Your Privacy Choices",
+                    description: "This website uses a minimal set of cookies and telemetry tools to ensure core functionality and to monitor technical performance. I prioritise privacy by design. No marketing, advertising, or profiling cookies are used. <br> <br> All analytics and diagnostics data are anonymised and used solely to improve reliability, performance, and security. For more details about cookies and how I use them, please review the full <a href=\"#privacy\" class=\"cc__link\" id=\"open-privacy-modal-from-prefs\">privacy policy</a>.  You may review and manage your preferences below at any time."
+                  },
+                  {
+                    title: "Strictly Necessary Cookies <span class=\"pm__badge\">Always Enabled</span>",
+                    description: "These cookies are required for essential website functionality, such as remembering your cookie consent preferences. Without them, the site may not operate correctly.",
+                    linkedCategory: "necessary",
+                    cookieTable: {
+                      headers: {
+                        name: "Cookie",
+                        domain: "Domain",
+                        description: "Description",
+                        expiration: "Expiration"
+                      },
+                      body: [
+                        {
+                          name: "cc_cookie",
+                          domain: window.location.hostname,
+                          description: "Stores your cookie consent preferences",
+                          expiration: "6 months"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    title: "Analytics & Performance Cookies",
+                    description: "These cookies collect information about how you use the website, which pages you visited and which links you clicked on. <strong>All data is anonymized</strong> and cannot be used to identify you. This helps me improve the website performance and user experience.",
+                    linkedCategory: "analytics",
+                    cookieTable: {
+                      headers: {
+                        name: "Cookie",
+                        domain: "Domain",
+                        description: "Description",
+                        expiration: "Expiration"
+                      },
+                      body: [
+                      
+                        {
+                          name: "ai_session, ai_user",
+                          domain: "Microsoft Azure",
+                          description: "Application Insights - Performance monitoring, tracks page load times and technical errors",
+                          expiration: "Session / 1 year"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    title: "Marketing & Advertising Cookies",
+                    description: "<strong>Not Used on This Site</strong><br><br>This portfolio does not use any marketing, advertising, or third-party tracking cookies. Your privacy is respected, and I don't share your data with advertisers, marketing platforms, or social media networks.</div>",
+                    linkedCategory: "marketing"
+                  },
+                  {
+                    title: "More Information",
+                    description: 'For any queries regarding my cookie policy and your privacy choices, please <a class="cc__link" href="mailto:kamarularifin.azman@icloud.com">contact me directly</a> or review the complete <a href=\"#privacy\" class=\"cc__link\" id=\"open-privacy-modal-from-prefs\">privacy policy</a>.'
+                  }
+                ]
+              }
+            }
+          }
+        },
+
+        onFirstConsent: ({ cookie }) => {
+          console.log('✓ Cookie consent initialised:', cookie);
+          window.cookieConsentReady = true;
+          setupPrivacyLinks();
+        },
+        
+
+        onConsent: ({ cookie }) => {
+          console.log('✓ Cookie consent updated:', cookie);
+          window.cookieConsentReady = true;
+          // Initialize analytics if accepted
+          if (cookie.categories.includes('analytics')) {
+            // TODO: Initialize Google Analytics
+            // TODO: Initialize Azure Application Insights
+            console.log('✓ Analytics tracking enabled');
+          } else {
+            console.log('○ Analytics tracking disabled by user preference');
+          }
+        },
+
+        onChange: ({ changedCategories, changedServices }) => {
+          console.log('◎ Cookie preferences changed:', changedCategories);
+          
+          // Handle analytics toggle
+          if (changedCategories.includes('analytics')) {
+            const analyticsEnabled = window.CookieConsent.acceptedCategory('analytics');
+            if (analyticsEnabled) {
+              console.log('✓ Analytics enabled by user');
+              // TODO: Initialize analytics scripts here
+            } else {
+              console.log('○ Analytics disabled by user');
+              // TODO: Remove analytics cookies and disable tracking
+            }
+          }
+        },
+         onModalShow: () => {
+      // This runs when modal is shown
+      setTimeout(setupPrivacyLinks, 100);
+    },
+    
+  });
+  const setupPrivacyLinks = () => {
+    setTimeout(() => {
+      const privacyLinks = document.querySelectorAll('#open-privacy-modal, #open-privacy-modal-from-prefs');
+      privacyLinks.forEach(link => {
+        // Remove any existing handlers to avoid duplicates
+        link.removeEventListener('click', handlePrivacyClick);
+        link.addEventListener('click', handlePrivacyClick);
+      });
+    }, 200);
+  };
+
+  const handlePrivacyClick = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    // Close cookie consent modals
+    if (window.CookieConsent) {
+      if (typeof window.CookieConsent.hide === 'function') {
+        window.CookieConsent.hide();
+      }
+      if (typeof window.CookieConsent.hidePreferences === 'function') {
+        window.CookieConsent.hidePreferences();
+      }
+    }
+    
+    // This is a hack to communicate with the Portfolio component
+    // Dispatch a custom event that Portfolio can listen for
+    window.dispatchEvent(new CustomEvent('open-privacy-policy'));
+  };
+
+    };
+
+    return () => {
+      // Cleanup
+      if (script.parentNode) script.parentNode.removeChild(script);
+      if (link.parentNode) link.parentNode.removeChild(link);
+      if (style.parentNode) style.parentNode.removeChild(style);
+      window.cookieConsentReady = false;
+    };
+  }, []);
+
+  return null;
+};
+
+
+
+// Replace the PrivacyPolicyModal component with this fixed version
+const PrivacyPolicyModal = ({ isOpen, onClose }) => {
+  const [viewMode, setViewMode] = useState('summary');
+  const [pdfUrl, setPdfUrl] = useState('/files/PrivacyPolicy.pdf');
+
+  // Handle cookie settings button
+  const handleManageCookies = () => {
+    onClose();
+    setTimeout(() => {
+      if (window.CookieConsent) {
+        // Show the main cookie consent banner first
+        if (typeof window.CookieConsent.show === 'function') {
+          window.CookieConsent.show();
+        }
+        // Then show preferences after a short delay
+        setTimeout(() => {
+          if (window.CookieConsent && typeof window.CookieConsent.showPreferences === 'function') {
+            window.CookieConsent.showPreferences();
+          }
+        }, 300);
+      }
+    }, 100);
+  };
+
+
+
+
+  const PDFViewer = () => (
+    <div className="w-full h-full flex flex-col">
+      <div className="flex items-center justify-between mb-4 p-4 border-b">
+        <h3 className="text-lg font-semibold">Full Privacy Policy Document</h3>
+        
+      </div>
+      
+      <div className="flex-1 border rounded-lg overflow-hidden">
+        {pdfUrl ? (
+          <iframe
+            src={pdfUrl}
+            className="w-full h-full min-h-[500px]"
+            title="Privacy Policy PDF"
+            frameBorder="0"
+          />
+        ) : (
+          <div className="flex flex-col items-center justify-center h-64">
+            <FileText className="w-16 h-16 text-gray-400 mb-4" />
+            <p className="text-gray-600">Privacy Policy PDF not available</p>
+            <p className="text-sm text-gray-500 mt-2">
+              Please contact for full privacy policy document
+            </p>
+          </div>
+        )}
+      </div>
+      
+      <div className="mt-4 flex justify-end gap-3">
+        {pdfUrl && (
+          <a
+            href={pdfUrl}
+            download="/files/Privacy-Policy.pdf"
+            className="px-4 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
+          >
+            <Download className="w-4 h-4" />
+            Download PDF
+          </a>
+        )}
+        <button
+          onClick={() => setViewMode('summary')}
+          className="px-4 py-2 text-sm bg-gray-200 rounded-lg hover:bg-gray-300"
+        >
+          Back to Summary
+        </button>
+      </div>
+    </div>
+  );
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+      <div className="bg-white rounded-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+        <div className="sticky top-0 bg-white border-b p-6 flex justify-between items-center z-20">
+          <div className="flex items-center gap-4">
+            <h2 className="text-2xl font-bold text-gray-800">Privacy Policy</h2>
+            <div className="flex gap-2">
+              <button
+                onClick={() => setViewMode('summary')}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  viewMode === 'summary'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+              >
+                Summary Statement
+              </button>
+              <button
+                onClick={() => setViewMode('pdf')}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  viewMode === 'pdf'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+              >
+                Full Document (PDF)
+              </button>
+            </div>
+          </div>
+          <button 
+            onClick={onClose}
+            className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+          >
+            <X className="w-6 h-6 text-gray-600" />
+          </button>
+        </div>
+        
+        <div className="p-6">
+          {viewMode === 'pdf' ? (
+            <PDFViewer />
+          ) : (
+            <div className="space-y-6">
+              <section>
+                <h3 className="text-xl font-bold mb-3">Introduction</h3>
+                <p className="text-gray-600 leading-relaxed text-justify">
+                  This Privacy Policy outlines how personal information is collected, used, and safeguarded when you access and interact with this professional portfolio site.
+                </p>
+              </section>
+
+              <section>
+                <h3 className="text-xl font-bold mb-3">1. Information We Collect</h3>
+                <p className="text-gray-600 leading-relaxed mb-3 text-justify">
+                  This website is designed to operate with minimal data collection. Information may include:
+                </p>
+                <ul className="list-disc pl-6 space-y-2 text-gray-600 text-justify">
+                  <li><strong>Analytics Information:</strong> Aggregated data such as page views, session duration, browser type, and approximate location (city or country level only), collected solely where consent for analytics cookies has been provided.</li>
+                  <li><strong>Contact Information:</strong> Personal data voluntarily submitted via direct email correspondence, including email address and message content.</li>
+                  <li><strong>Cookie Preferences:</strong> Records of cookie consent selections, stored locally within the user’s browser.</li>
+                </ul>
+              </section>
+
+              <section>
+                <h3 className="text-xl font-bold mb-3">2. Use of Cookies</h3>
+                <p className="text-gray-600 leading-relaxed mb-4 text-justify">
+                 Cookies are utilised to support essential website functionality and, where consent is granted, to analyse website performance and usage trends. 
+                 Users retain full control over cookie preferences at all times..
+                </p>
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <h4 className="font-semibold text-gray-800 mb-2">Cookie Categories:</h4>
+                  <ul className="space-y-2 text-sm text-gray-600 text-justify">
+                    <li><strong>Necessary Cookies (Always Enabled):</strong> Required to ensure core site functionality and preference management.</li>
+                    <li><strong>Analytics Cookies (Optional):</strong> Used to collect anonymised usage statistics to support performance optimisation.</li>
+                    <li><strong>Marketing Cookies:</strong> Not used on this website.</li>
+                  </ul>
+                </div>
+                <button
+                  onClick={handleManageCookies}
+                  className="mt-4 px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center gap-2"
+                >
+                  <Shield className="w-5 h-5" />
+                  Manage Cookie Preferences
+                </button>
+              </section>
+
+              <section>
+                <h3 className="text-xl font-bold mb-3">3. Data Sharing</h3>
+                <p className="text-gray-600 leading-relaxed text-justify">
+                  Personal data is not sold, traded, or rented to third parties. Where analytics cookies are enabled, anonymised analytics data may be processed by third-party service providers, including Microsoft Azure Application Insights, strictly for the purposes of performance monitoring, reliability improvement, and service optimisation.
+                </p>
+              </section>
+
+              <section>
+                <h3 className="text-xl font-bold mb-3">4. Your Rights</h3>
+                <p className="text-gray-600 leading-relaxed mb-3">
+                  You have the right to:
+                </p>
+                <ul className="list-disc pl-6 space-y-2 text-gray-600 text-justify">
+                  <li>Access the personal data about you</li>
+                  <li>Request correction of inaccurate data or incomplete information</li>
+                  <li>Request deletion of your personal data</li>
+                  <li>Withdraw consent for analytics cookies at any time</li>
+                  <li>Object to processing of your personal data</li>
+                </ul>
+              </section>
+
+              <section>
+                <h3 className="text-xl font-bold mb-3">5. Data Security</h3>
+                <p className="text-gray-600 leading-relaxed text-justify">
+                  Appropriate technical and organisational measures are implemented to protect personal information, including HTTPS encryption for data transmitted over the network and reasonable safeguards against unauthorised access, disclosure, alteration, or destruction.
+                </p>
+              </section>
+
+              <section>
+                <h3 className="text-xl font-bold mb-3">6. Contact Information</h3>
+                <p className="text-gray-600 leading-relaxed text-justify">
+                  For enquiries regarding this Privacy Policy or to exercise your data protection rights, please contact:
+                </p>
+                <div className="mt-3 p-4 bg-gray-50 rounded-lg">
+                  <p className="font-semibold text-gray-800">Kamarularifin Azman</p>
+                  <a href="mailto:kamarularifin.azman@icloud.com" 
+                     className="text-blue-600 hover:underline flex items-center gap-2 mt-2">
+                    <Mail className="w-4 h-4" />
+                    kamarularifin.azman@icloud.com
+                  </a>
+                </div>
+              </section>
+
+              <section>
+                <h3 className="text-xl font-bold mb-3">7. Updates to This Policy</h3>
+                <p className="text-gray-600 leading-relaxed text-justify">
+                  This Privacy Policy may be reviewed and updated periodically to reflect changes in legal, technical, or operational requirements. 
+                  </p><p></p><p>Last update: January 2, 2025.
+                </p>
+              </section>
+            </div>
+          )}
+        </div>
+        
+        <div className="sticky bottom-0 bg-gray-50 border-t p-4 flex justify-between items-center">
+          <div className="flex gap-3">
+            <button
+              onClick={handleManageCookies}
+              className="px-4 py-2 border border-gray-300 rounded-lg font-medium hover:bg-white transition-colors text-gray-700"
+            >
+              Cookie Settings
+            </button>
+            {viewMode === 'summary' && pdfUrl && (
+              <button
+                onClick={() => setViewMode('pdf')}
+                className="px-4 py-2 border border-blue-300 rounded-lg font-medium hover:bg-blue-50 transition-colors text-blue-600 flex items-center gap-2"
+              >
+                <FileText className="w-4 h-4" />
+                View Full Document (PDF)
+              </button>
+            )}
+          </div>
+          <button
+            onClick={onClose}
+            className="px-6 py-2 rounded-lg font-medium transition-all hover:shadow-md bg-blue-600 text-white"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const Portfolio = () => {
   const [activeSection, setActiveSection] = useState('home');
@@ -20,12 +588,52 @@ const Portfolio = () => {
   const [expandedCertifications, setExpandedCertifications] = useState(false);
   const [showLearnings, setShowLearnings] = useState(false);
   const [expandedSkill, setExpandedSkill] = useState(null);
+  const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+  const handlePrivacyLinkClick = (e) => {
+    // Check if clicked element is a privacy policy link from cookie consent
+    const target = e.target;
+    const isPrivacyLink = 
+      target.id === 'open-privacy-modal' || 
+      target.id === 'open-privacy-modal-from-prefs' ||
+      target.closest('#open-privacy-modal') ||
+      target.closest('#open-privacy-modal-from-prefs');
+    
+    if (isPrivacyLink) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      // Close any open cookie consent modals
+      if (window.CookieConsent) {
+        if (typeof window.CookieConsent.hide === 'function') {
+          window.CookieConsent.hide();
+        }
+        if (typeof window.CookieConsent.hidePreferences === 'function') {
+          window.CookieConsent.hidePreferences();
+        }
+      }
+      
+      // Open privacy policy modal
+      setTimeout(() => {
+        setShowPrivacyPolicy(true);
+      }, 100);
+    }
+  };
+
+  // Use event delegation for dynamically added elements
+  document.addEventListener('click', handlePrivacyLinkClick, true); // Use capture phase
+  
+  return () => {
+    document.removeEventListener('click', handlePrivacyLinkClick, true);
+  };
+}, [setShowPrivacyPolicy]);
 
   // Professional Color Scheme
   const colors = {
@@ -2744,9 +3352,106 @@ const SkillsSection = () => (
     </section>
   );
 
-  // Footer
-  const Footer = () => (
-    <footer className="py-6 border-t" style={{ backgroundColor: colors.dark, color: '#94a3b8', borderColor: colors.border }}>
+
+// helper function in the Portfolio component (before the return statement)
+const handleCookieSettings = () => {
+  console.log('Cookie settings requested...');
+  
+  // Check multiple ways to open cookie preferences
+  const openCookiePreferences = () => {
+    // Method 1: Direct API call
+    if (window.CookieConsent && typeof window.CookieConsent.showPreferences === 'function') {
+      try {
+        window.CookieConsent.showPreferences();
+        return true;
+      } catch (error) {
+        console.error('Method 1 failed:', error);
+        return false;
+      }
+    }
+    
+    // Method 2: Click on cookie consent button
+    const ccButton = document.querySelector('[data-cc="c-settings"], .cc--show [data-cc="show-preferences-modal"]');
+    if (ccButton) {
+      ccButton.click();
+      return true;
+    }
+    
+    // Method 3: Trigger cookie consent modal
+    const ccShowBtn = document.querySelector('.cc__btn--secondary, [data-cc="show-preferences"]');
+    if (ccShowBtn) {
+      ccShowBtn.click();
+      return true;
+    }
+    
+    return false;
+  };
+
+  // Try to open preferences
+  if (!openCookiePreferences()) {
+    // If all methods fail, show the cookie consent banner
+    console.log('Showing initial cookie consent banner...');
+    if (window.CookieConsent && typeof window.CookieConsent.show === 'function') {
+      window.CookieConsent.show();
+    } else {
+      // Ultimate fallback: reload page
+      alert('Please wait for cookie settings to load. The page will refresh.');
+      window.location.reload();
+    }
+  }
+}
+  // Updated Footer Component - Add this to your Portfolio component
+const Footer = () => {
+  const handleCookieSettings = () => {
+    console.log('Cookie settings clicked in footer');
+    
+    // Close privacy policy modal if open
+    setShowPrivacyPolicy(false);
+    
+    // Wait for modal to close, then open cookie preferences
+    setTimeout(() => {
+      // Try multiple methods
+      let success = false;
+      
+      // Method 1: Direct API
+      if (window.CookieConsent && typeof window.CookieConsent.showPreferences === 'function') {
+        try {
+          window.CookieConsent.showPreferences();
+          success = true;
+        } catch (e) {
+          console.error('Method 1 failed:', e);
+        }
+      }
+      
+      if (!success) {
+        // Method 2: Find and click cookie settings button
+        const ccMain = document.getElementById('cc-main');
+        if (ccMain) {
+          const settingsBtn = ccMain.querySelector('[data-cc="c-settings"]');
+          if (settingsBtn) {
+            settingsBtn.click();
+            success = true;
+          }
+        }
+      }
+      
+      if (!success) {
+        // Method 3: Show cookie consent first
+        if (window.CookieConsent && typeof window.CookieConsent.show === 'function') {
+          window.CookieConsent.show();
+          success = true;
+        }
+      }
+      
+      if (!success) {
+        // Method 4: Reload page
+        console.warn('Could not open cookie settings, reloading page');
+        window.location.reload();
+      }
+    }, 100);
+  };
+  return (
+    <footer className="py-6 border-t mt-auto" style={{ backgroundColor: colors.dark, color: '#94a3b8', borderColor: colors.border }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-4">
@@ -2773,6 +3478,24 @@ const SkillsSection = () => (
             </a>
           </div>
           
+          <div className="flex flex-wrap justify-center gap-4 text-sm">
+            <button 
+              onClick={() => setShowPrivacyPolicy(true)}
+              data-privacy-link
+              className="flex items-center gap-2 hover:text-white transition-colors px-3 py-1 rounded hover:bg-white/10"
+            >
+              <FileText className="w-4 h-4" /> 
+              Privacy Policy
+            </button>
+            <button 
+              onClick={handleCookieSettings}
+              className="flex items-center gap-2 hover:text-white transition-colors px-3 py-1 rounded hover:bg-white/10"
+            >
+              <Shield className="w-4 h-4" /> 
+              Cookie Settings
+            </button>
+          </div>
+          
           <div className="text-center lg:text-right">
             <p className="text-xs">© 2025 Kamarularifin Azman</p>
             <p className="text-xs mt-1">MSc Applied Computing (Big Data Analytics)</p>
@@ -2781,6 +3504,7 @@ const SkillsSection = () => (
       </div>
     </footer>
   );
+};
 
   // Main render
   const renderSection = () => {
@@ -2827,10 +3551,19 @@ const SkillsSection = () => (
   
   return (
     <div className="min-h-screen">
+      <CookieConsentBanner />
+      
       <NavBar />
       {renderSection()}
       <ScrollToTop colors={colors} />
       <Footer />
+
+      {showPrivacyPolicy && (
+  <PrivacyPolicyModal 
+    isOpen={showPrivacyPolicy} 
+    onClose={() => setShowPrivacyPolicy(false)} 
+  />
+  )}
       
       {/* Project Detail Modal */}
 {selectedProject && (
@@ -3035,5 +3768,7 @@ const SkillsSection = () => (
     </div>
   );
 };
+
+
 
 export default Portfolio;
