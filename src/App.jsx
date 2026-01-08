@@ -784,7 +784,7 @@ const Portfolio = () => {
       id: 'masters',
       type: 'education',
       year: '2024-2025',
-      title: 'Master of Science in Applied Computing',
+      title: 'Master of Computer Science in Applied Computing',
       subtitle: 'Specialisation: Big Data Analytics',
       institution: 'Universiti Teknologi PETRONAS (UTP)',
       location: 'Perak, Malaysia',
