@@ -873,7 +873,7 @@ const Portfolio = () => {
     {
       id: 1,
       title: "Industry 4.0 Manufacturing Transformation",
-      category: ["Enterprise Architecture", "Digital Transformation", "Cybersecurity", "Data Science", "Crisis Management", "Cost Optimisation", "Digital Workplace", "Governance", "Risk Management", "Cloud & Infrastructure"],
+      category: ["Enterprise Architecture", "Digital Transformation", "Cybersecurity", "Data Science (AI/ML)", "Crisis Management", "Cost Optimisation", "Digital Workplace", "Governance", "Risk Management", "Cloud & Infrastructure"],
       year: "2023-Present",
       company: "Discrete Manufacturing Firm (Aerospace, Defence, Electronics, Maritime)",
       role: "Assistant Manager to CEO, Digital Solutions",
@@ -976,7 +976,7 @@ const Portfolio = () => {
     {
       id: 2,
       title: "Big Data Analytics Research",
-      category: ["Data Science", "Research", "Innovation"],
+      category: ["Data Science (AI/ML)", "Research", "Innovation"],
       year: "2024-2025",
       company: "Universiti Teknologi PETRONAS (UTP) - Academic Research",
       role: "Research Scholar (Master of Science in Applied Computing)",
@@ -1015,7 +1015,7 @@ const Portfolio = () => {
       ],
       
       dataScience: {
-        techniques: ["Machine Learning", "Deep Learning", "Predictive Analytics", "Time Series Forecasting", "Optimisation Algorithms"],
+        techniques: ["Machine Learning", "Deep Learning", "Predictive Analytics", "Time Series Forecasting", "AI", "Optimisation Algorithms"],
         impact: "Advanced the state-of-art in cyber-physical energy system optimisation through novel integration of golden ratio principles with machine learning."
       },
       
@@ -1051,100 +1051,124 @@ const Portfolio = () => {
         "/files/Grad.jpg",
         "/files/Award.jpg"
       ]
-      }
+    }
     },
     {
       id: 3,
-      title: "Performing Arts Digital Transformation",
-      category: ["Digital Transformation", "Cost Optimisation", "Digital Workplace", "Crisis Management", "Executive Support", "Cloud Architecture", "Cloud & Infrastructure"],
-      year: "2019-2022",
-      company: "Dewan Filharmonik PETRONAS (DFP) & Malaysian Philharmonic Orchestra (MPO)",
-      role: "Dual Role: IT Specialist (Consultant) & Executive Assistant to CEO",
-      duration: "2019-2022 (3 years)",
-      subtitle: "Digital Transformation Programme & COVID-19 Crisis Response",
-      
-      problemFraming: {
-        businessContext: "Malaysia's premier performing arts institutions operated with traditional business models optimised for physical performances and in-person audiences.",
-        coreChallenge: "How do you transform cultural institutions built over decades for physical presence into digitally resilient organisations capable of surviving complete disruption of their core business model?",
-        systemicInsight: "This was a test of organisational resilience that revealed sustainability isn't about avoiding crisis—it's about building adaptive capacity before crisis arrives.",
-        universalRelevance: "COVID-19 became the ultimate organisational stress test across every sector."
-      },
-      
-      strategicContext: {
-        businessChallenge: "Modernising Malaysia's premier performing arts institutions while navigating existential crisis during COVID-19 pandemic.",
-        executiveConcerns: [
-          "Financially unsustainable legacy infrastructure (RM 2M+ annual costs)",
-          "Operational fragility with no business continuity plan",
-          "Revenue disruption risk with traditional performance model",
-          "Brand equity maintenance during industry-wide shutdown"
-        ],
-        crisisResponse: "Zero operational disruption during COVID-19 with rapid digital pivot to virtual performances"
-      },
-      
-      overview: "Spearheaded comprehensive end-to-end digital transformation of Malaysia's premier national performing arts institutions.",
-      
-      solutionSections: [
-        {
-          title: "Cloud Architecture & Infrastructure Transformation",
-          content: "Architected comprehensive migration from legacy to cloud-native infrastructure with serverless architectures."
-        },
-        {
-          title: "Digital Operations & Workflow Automation",
-          content: "Modernised operational workflows and collaboration systems with Microsoft Power Apps and Teams Planner."
-        },
-        {
-          title: "Crisis Response & Virtual Performance Infrastructure",
-          content: "Enabled organisational survival during complete operational disruption with live-streaming infrastructure."
-        }
+      title: "Applied Data Science & Machine Learning for System Modelling and Optimisation",
+      category: [
+        "Data Science (AI/ML)",
+        "Big Data Analytics",
+        "Statistical Modelling",
+        "Optimisation",
+        "Research"
       ],
-      
-      dataScience: {
-        techniques: ["Audience Analytics & Segmentation", "Cost Optimisation Modelling", "Digital Engagement Metrics"],
-        impact: "Implemented comprehensive analytics frameworks tracking user behaviour, conversion funnels, and digital engagement patterns."
-      },
-      
-      outcomes: [
-        "Achieved 99.99894% infrastructure cost reduction through cloud migration",
-        "Generated annual operational savings exceeding RM 2 million",
-        "Created RM 2.2 million in earned media coverage value during COVID-19",
-        "Maintained zero operational disruption throughout COVID-19 pandemic"
-      ],
-      
-      technologies: ["Windows Server", "Microsoft Power Apps", "Microsoft Teams", "WordPress", "HTML5", "CSS3", "JavaScript", "Payment Gateway", "Live Streaming"],
-      
-      metrics: {
-        costSaving: "99.99894% (RM 2M+ annually)",
-        mediaValue: "RM 2.2M earned coverage",
-        continuity: "Zero operational disruption",
-        investment: "RM 4M project managed"
-      },
-      
-      links: [
-        { name: "DFP Website", url: "https://www.dfp.com.my", icon: ExternalLink },
-        { name: "MPO Website", url: "https://mpo.com.my", icon: ExternalLink }
-      ],
+  year: "2024-2025",
+  company: "Universiti Teknologi PETRONAS (UTP)",
+  role: "Research Scholar – Applied Data Science & AI/ML",
+  duration: "2024-2025",
+  subtitle: "Statistical Learning, Predictive Modelling & Optimisation Using Real Datasets",
 
-      assets: {
-        images: [
-          "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80",
-        "/files/Screenshot 2025-12-24 at 5.16.27 PM.png",
-        "/files/Screenshot 2025-12-24 at 4.48.04 PM.png",
-        "/files/Screenshot 2025-12-24 at 4.48.26 PM.png",
-        "/files/Screenshot 2025-12-24 at 4.48.31 PM.png",
-        "/files/Screenshot 2025-12-24 at 4.48.36 PM.png",
-        "/files/Picture 6.png",
-        "/files/Picture 7.png",
-        "/files/Picture 8.png"
-        ],
-        documents: [
-          { name: "DFP MPO Website.pdf", icon: FileText, size: "4.5 MB", link: "/files/0804 DFPXMPO-Website.pdf" }
-        ]
-      }
+  problemFraming: {
+    businessContext: "AI initiatives frequently fail not due to lack of tools, but due to weak statistical grounding, incorrect model assumptions, and poor linkage between predictions and decision-making.",
+    coreChallenge: "How do you design machine learning models that are statistically valid, interpretable, and directly usable for optimisation and decision support?",
+    systemicInsight: "Effective AI systems combine data preparation, statistical validation, model selection, and optimisation logic into a single decision pipeline.",
+    universalRelevance: "Industry adoption increasingly prioritises explainable, auditable, and optimisation-aware AI models over black-box accuracy alone."
+  },
+
+  strategicContext: {
+    businessChallenge: "Extracting reliable insights and predictive signals from large datasets while maintaining statistical validity and optimisation readiness.",
+    executiveConcerns: [
+      "Incorrect model assumptions leading to misleading predictions",
+      "Overfitting and lack of model validation",
+      "Weak connection between analytics outputs and operational decisions",
+      "Limited explainability in AI-driven recommendations"
+    ],
+    riskScenarios: "Forecasting errors, optimisation failure, misinformed decision-making, and model governance issues"
+  },
+
+  overview: "Designed and implemented end-to-end data science workflows encompassing data preparation, statistical analysis, machine learning modelling, and optimisation as part of postgraduate Big Data Analytics coursework and applied research.",
+
+  solutionSections: [
+    {
+      title: "Data Preparation & Exploratory Data Analysis (EDA)",
+      content: "Performed data cleaning, transformation, normalisation, and exploratory analysis to identify distributions, correlations, and outliers prior to modelling."
     },
     {
-      id: 4,
-      title: "Group Intranet & Corporate Digital Platforms",
-      category: ["Enterprise Architecture", "Digital Transformation", "Digital Workplace", "Governance", "Cost Optimisation", "Data Science", "Cloud & Infrastructure"],
+      title: "Statistical Modelling & Hypothesis Testing",
+      content: "Applied regression analysis, probability theory, and statistical hypothesis testing to validate assumptions and quantify relationships between variables."
+    },
+    {
+      title: "Machine Learning & Predictive Modelling",
+      content: "Implemented supervised learning models and time-series forecasting techniques, including model evaluation using error metrics and cross-validation."
+    },
+    {
+      title: "Optimisation & Decision Modelling",
+      content: "Integrated predictive outputs into optimisation formulations using objective functions and constraints to support decision-making scenarios."
+    }
+  ],
+
+  techniquesApplied: [
+    "Data Cleaning & Preprocessing",
+    "Exploratory Data Analysis (EDA)",
+    "Linear & Multiple Regression",
+    "Statistical Hypothesis Testing",
+    "Probability Modelling",
+    "Supervised Machine Learning",
+    "Time Series Forecasting",
+    "Model Validation & Error Metrics",
+    "Constraint-Based Optimisation",
+    "Mathematical Modelling"
+  ],
+
+  outcomes: [
+    "Developed statistically validated predictive models using real datasets",
+    "Demonstrated correct application of regression, forecasting, and optimisation techniques",
+    "Produced explainable models with traceable assumptions and parameters",
+    "Delivered end-to-end analytics pipelines from raw data to decision-ready outputs"
+  ],
+
+  dataScience: {
+        techniques: ["Machine Learning", "Deep Learning", "Predictive Analytics", "Time Series Forecasting", "AI", "Optimisation Algorithms"],
+        impact: "ML Solution across broad case of industry applications."
+      },
+  technologies: [
+    "Python",
+    "NumPy",
+    "Pandas",
+    "Scikit-learn",
+    "Matplotlib",
+    "Statistical Modelling",
+    "Optimisation Techniques"
+  ],
+
+  metrics: {
+    modelling: "Multiple predictive and statistical models implemented and validated",
+    optimisation: "Objective functions and constraints formally defined",
+    explainability: "Parameter-level interpretability and assumption transparency",
+    academicPerformance: "MSc Applied Computing (Big Data Analytics) – CGPA 3.98/4.0"
+  },
+
+  assets: {
+    images: [
+      "/files/Screenshot 2026-01-08 at 10.46.04 AM.png",
+      "/files/Screenshot 2026-01-08 at 10.46.38 AM.png",
+      "/files/Screenshot 2026-01-08 at 10.46.47 AM.png",
+      "/files/Screenshot 2026-01-08 at 10.46.54 AM.png",
+      "/files/Screenshot 2026-01-08 at 10.47.06 AM.png",
+      "/files/Screenshot 2026-01-08 at 10.47.14 AM.png"
+
+    ],
+    documents: [
+          { name: "Coursework1.pdf", icon: FileText, size: "1.2 MB", link: "/files/250315_OAT5113_Test1_24006345.pdf" },
+          { name: "Coursework2.pdf", icon: FileText, size: "2.4 MB", link: "/files/250317_OAT5113_Test2_24006345.pdf" }
+        ]
+  }
+},
+  {
+    id: 4,
+    title: "Group Intranet & Corporate Digital Platforms",
+    category: ["Enterprise Architecture", "Digital Transformation", "Digital Workplace", "Governance", "Cost Optimisation", "Data Science (AI/ML)", "Cloud & Infrastructure"],
       year: "2015-2018",
       company: "PETRONAS (Group-level Corporate Division)",
       role: "Senior Executive - Project Manager & Platform Administrator",
@@ -1226,7 +1250,7 @@ const Portfolio = () => {
     {
       id: 5,
       title: "Legal Workbench & Portal",
-      category: ["Enterprise Architecture", "Governance", "Digital Workplace", "Cybersecurity", "Cost Optimisation", "Digital Transformation", "Data Science", "Cloud & Infrastructure"],
+      category: ["Enterprise Architecture", "Governance", "Digital Workplace", "Cybersecurity", "Cost Optimisation", "Digital Transformation", "Data Science (AI/ML)", "Cloud & Infrastructure"],
       year: "2012-2016",
       company: "Global Energy Corporation",
       role: "Project Manager & Technology Capability Lead",
@@ -1305,7 +1329,7 @@ const Portfolio = () => {
     {
       id: 6,
       title: "Board & Contract Management System Modernisation",
-      category: ["Enterprise Architecture", "Governance", "Digital Transformation", "Cybersecurity", "Digital Workplace", "Cost Optimisation", "Data Science", "Cloud & Infrastructure"],
+      category: ["Enterprise Architecture", "Governance", "Digital Transformation", "Cybersecurity", "Digital Workplace", "Cost Optimisation", "Data Science (AI/ML)", "Cloud & Infrastructure"],
       year: "2014-2015",
       company: "PETRONAS (Group-level Corporate Division)",
       role: "Project Manager & Solution Architect",
@@ -1448,6 +1472,94 @@ const Portfolio = () => {
           
         ]
       }
+    },
+    {
+      id: 8,
+      title: "Performing Arts Digital Transformation",
+      category: ["Digital Transformation", "Cost Optimisation", "Digital Workplace", "Crisis Management", "Executive Support", "Cloud Architecture", "Cloud & Infrastructure"],
+      year: "2019-2022",
+      company: "Dewan Filharmonik PETRONAS (DFP) & Malaysian Philharmonic Orchestra (MPO)",
+      role: "Dual Role: IT Specialist (Consultant) & Executive Assistant to CEO",
+      duration: "2019-2022 (3 years)",
+      subtitle: "Digital Transformation Programme & COVID-19 Crisis Response",
+      
+      problemFraming: {
+        businessContext: "Malaysia's premier performing arts institutions operated with traditional business models optimised for physical performances and in-person audiences.",
+        coreChallenge: "How do you transform cultural institutions built over decades for physical presence into digitally resilient organisations capable of surviving complete disruption of their core business model?",
+        systemicInsight: "This was a test of organisational resilience that revealed sustainability isn't about avoiding crisis—it's about building adaptive capacity before crisis arrives.",
+        universalRelevance: "COVID-19 became the ultimate organisational stress test across every sector."
+      },
+      
+      strategicContext: {
+        businessChallenge: "Modernising Malaysia's premier performing arts institutions while navigating existential crisis during COVID-19 pandemic.",
+        executiveConcerns: [
+          "Financially unsustainable legacy infrastructure (RM 2M+ annual costs)",
+          "Operational fragility with no business continuity plan",
+          "Revenue disruption risk with traditional performance model",
+          "Brand equity maintenance during industry-wide shutdown"
+        ],
+        crisisResponse: "Zero operational disruption during COVID-19 with rapid digital pivot to virtual performances"
+      },
+      
+      overview: "Spearheaded comprehensive end-to-end digital transformation of Malaysia's premier national performing arts institutions.",
+      
+      solutionSections: [
+        {
+          title: "Cloud Architecture & Infrastructure Transformation",
+          content: "Architected comprehensive migration from legacy to cloud-native infrastructure with serverless architectures."
+        },
+        {
+          title: "Digital Operations & Workflow Automation",
+          content: "Modernised operational workflows and collaboration systems with Microsoft Power Apps and Teams Planner."
+        },
+        {
+          title: "Crisis Response & Virtual Performance Infrastructure",
+          content: "Enabled organisational survival during complete operational disruption with live-streaming infrastructure."
+        }
+      ],
+      
+      dataScience: {
+        techniques: ["Audience Analytics & Segmentation", "Cost Optimisation Modelling", "Digital Engagement Metrics"],
+        impact: "Implemented comprehensive analytics frameworks tracking user behaviour, conversion funnels, and digital engagement patterns."
+      },
+      
+      outcomes: [
+        "Achieved 99.99894% infrastructure cost reduction through cloud migration",
+        "Generated annual operational savings exceeding RM 2 million",
+        "Created RM 2.2 million in earned media coverage value during COVID-19",
+        "Maintained zero operational disruption throughout COVID-19 pandemic"
+      ],
+      
+      technologies: ["Windows Server", "Microsoft Power Apps", "Microsoft Teams", "WordPress", "HTML5", "CSS3", "JavaScript", "Payment Gateway", "Live Streaming"],
+      
+      metrics: {
+        costSaving: "99.99894% (RM 2M+ annually)",
+        mediaValue: "RM 2.2M earned coverage",
+        continuity: "Zero operational disruption",
+        investment: "RM 4M project managed"
+      },
+      
+      links: [
+        { name: "DFP Website", url: "https://www.dfp.com.my", icon: ExternalLink },
+        { name: "MPO Website", url: "https://mpo.com.my", icon: ExternalLink }
+      ],
+
+      assets: {
+        images: [
+          "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80",
+        "/files/Screenshot 2025-12-24 at 5.16.27 PM.png",
+        "/files/Screenshot 2025-12-24 at 4.48.04 PM.png",
+        "/files/Screenshot 2025-12-24 at 4.48.26 PM.png",
+        "/files/Screenshot 2025-12-24 at 4.48.31 PM.png",
+        "/files/Screenshot 2025-12-24 at 4.48.36 PM.png",
+        "/files/Picture 6.png",
+        "/files/Picture 7.png",
+        "/files/Picture 8.png"
+        ],
+        documents: [
+          { name: "DFP MPO Website.pdf", icon: FileText, size: "4.5 MB", link: "/files/0804 DFPXMPO-Website.pdf" }
+        ]
+      }
     }
   ];
 
@@ -1558,7 +1670,7 @@ const Portfolio = () => {
     },
     {
       id: 'data-science',
-      title: 'Data Science & Analytics',
+      title: 'Data Science (AI/ML) & Analytics',
       icon: <BarChart className="w-6 h-6" />,
       proficiency: 'Advanced',
       yearsExperience: 3,
@@ -1650,7 +1762,7 @@ const Portfolio = () => {
 
   // Skills Matrix for bar charts (from first code)
 const skillsMatrix = {
-  "Data Science & Analytics": [
+  "Data Science (AI/ML) & Analytics": [
     { skill: "Machine Learning", level: 85, category: "Analytics" },
     { skill: "Big Data Analytics", level: 90, category: "Analytics" },
     { skill: "Real-time Analytics", level: 88, category: "Analytics" },
@@ -1692,7 +1804,7 @@ const skillsData = {
   categories: [
     "Enterprise Architecture",
     "Digital Transformation",
-    "Data Science & Analytics",
+    "Data Science (AI/ML) & Analytics",
     "Cybersecurity",
     "Cloud & Infrastructure",
     "Governance & Compliance",
@@ -1788,7 +1900,7 @@ const ProjectModalContent = ({ project }) => (
     {/* Data Science Integration */}
     {project.dataScience && (
       <div>
-        <h4 className="text-lg font-bold mb-3" style={{ color: colors.dark }}>Data Science Integration</h4>
+        <h4 className="text-lg font-bold mb-3" style={{ color: colors.dark }}>Data Science (AI/ML)Integration</h4>
         <div className="space-y-4">
           <div>
             <div className="text-sm font-medium mb-1" style={{ color: colors.textSecondary }}>Techniques Applied</div>
@@ -1929,6 +2041,8 @@ const certifications = [
   { name: "PMP® Project Management Professional - Scheduled", issuer: "Project Management Institute", year: "Feb-2026" },
   { name: "AWS Cloud Practitioner Essentials", issuer: "Amazon Web Services", year: "2024" },
   { name: "Machine Learning for Business Challenges (AWS)", issuer: "Amazon Web Services", year: "2024" },
+  { name: "Career Essentials in Cybersecurity", issuer: "Microsoft and LinkedIn", year: "2024" },
+  { name: "Career Essentials in Generative AI", issuer: "Microsoft and LinkedIn", year: "2024" },
   { name: "Cyber Security Certificate of Appreciation", issuer: "National Cyber Security Agency", year: "2024, 2025" },
   { name: "Microsoft SharePoint Application Development", issuer: "Microsoft", year: "2016" },
   { name: "First Aider Certified", issuer: "Cert Academy", year: "2023" },
@@ -1937,7 +2051,6 @@ const certifications = [
   { name: "Balance Scorecard Strategy Development", issuer: "TH Learning Resources", year: "2015" }
 ]
 
- 
 // Add the SpiderChart Component from the first code (place this after the Lightbox component in the second code)
 const SpiderChart = () => {
   const [chartSize, setChartSize] = useState(300);
@@ -2816,7 +2929,7 @@ const FrameworksSection = () => (
                 phase: 'Strategic Leadership',
                 years: '2019-Present',
                 focus: 'C-suite Strategy & Industry 4.0',
-                achievements: 'Department establishment, Multi-jurisdictional compliance, Data Science',
+                achievements: 'Department establishment, Multi-jurisdictional compliance, Data Science (AI/ML)',
                 icon: <Target className="w-5 h-5" />
               }
             ].map((phase, idx) => (
@@ -2852,7 +2965,7 @@ const ProjectsSection = () => {
     'all',
     'Enterprise Architecture',
     'Digital Transformation',
-    'Data Science',
+    'Data Science (AI/ML)',
     'Cybersecurity',
     'Cloud & Infrastructure',
     'Governance',
@@ -2885,7 +2998,7 @@ const ProjectsSection = () => {
             <div className="text-left">
               <h2 className="text-3xl font-bold mb-2" style={{ color: colors.dark }}>Strategic Project Portfolio</h2>
               <p className="text-lg" style={{ color: colors.textSecondary }}>
-                {filteredProjects.length} sample of enterprise-scale solutions with documented case studies
+                {filteredProjects.length} selection of enterprise-scale solutions with documented case studies. Due to NDAs, selected work are represented through academic coursework and research artefacts, with remaining details protected as company intellectual property. The Master’s programme was undertaken to formally demonstrate applied data science and AI/ML capability.
               </p>
             </div>
             <div className="flex items-center gap-4">
