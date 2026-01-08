@@ -590,6 +590,81 @@ const Portfolio = () => {
   const [expandedSkill, setExpandedSkill] = useState(null);
   const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
 
+  // ============================================
+  // IMAGE PROTECTION (Combined)
+  // ============================================
+  useEffect(() => {
+    // Disable right-click on images
+    const handleContextMenu = (e) => {
+      if (e.target.tagName === 'IMG') {
+        e.preventDefault();
+        
+        // Show warning message
+        const warning = document.createElement('div');
+        warning.textContent = 'Images are protected. Contact kamarularifin.azman@icloud.com for usage rights.';
+        warning.style.cssText = `
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          background: rgba(0, 0, 0, 0.9);
+          color: white;
+          padding: 20px 40px;
+          border-radius: 8px;
+          z-index: 10000;
+          font-size: 14px;
+          max-width: 90%;
+          text-align: center;
+        `;
+        document.body.appendChild(warning);
+        setTimeout(() => warning.remove(), 2500);
+        
+        return false;
+      }
+    };
+
+    // Disable image dragging
+    const handleDragStart = (e) => {
+      if (e.target.tagName === 'IMG') {
+        e.preventDefault();
+        return false;
+      }
+    };
+
+    // Add CSS protection
+    const style = document.createElement('style');
+    style.textContent = `
+      img {
+        user-select: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        -webkit-user-drag: none;
+        -moz-user-drag: none;
+        user-drag: none;
+        -webkit-touch-callout: none;
+        pointer-events: auto;
+      }
+    `;
+    document.head.appendChild(style);
+
+    document.addEventListener('contextmenu', handleContextMenu);
+    document.addEventListener('dragstart', handleDragStart);
+    
+    return () => {
+      document.removeEventListener('contextmenu', handleContextMenu);
+      document.removeEventListener('dragstart', handleDragStart);
+      if (style.parentNode) style.parentNode.removeChild(style);
+    };
+  }, []);
+
+  // Scroll handler
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
@@ -1581,50 +1656,88 @@ const Portfolio = () => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose, images.length]);
+  }, [onClose, images.length, goToNext, goToPrev]); // FIXED: Added missing dependencies
   
   return (
-    <div className="fixed inset-0 bg-black/95 backdrop-blur-lg z-[100] flex items-center justify-center p-4"
-      onClick={onClose}>
-      <div className="absolute top-0 left-0 right-0 p-4 flex items-center justify-between bg-black/50 backdrop-blur-sm">
+    <div 
+      className="fixed inset-0 bg-black/95 backdrop-blur-lg z-[100] flex items-center justify-center p-4"
+      onClick={onClose} // Click background to close
+    >
+      {/* Header */}
+      <div className="absolute top-0 left-0 right-0 p-4 flex items-center justify-between bg-black/50 backdrop-blur-sm z-10">
         <div className="text-white">
           <div className="font-semibold">Project Images</div>
           <div className="text-sm opacity-75">
             Image {currentImageIndex + 1} of {images.length}
           </div>
         </div>
-        <button onClick={onClose} className="text-white hover:text-gray-300">
+        <button 
+          onClick={(e) => {
+            e.stopPropagation(); // Prevent background click
+            onClose();
+          }} 
+          className="text-white hover:text-gray-300 p-2 hover:bg-white/10 rounded-lg transition-colors"
+        >
           <X className="w-6 h-6" />
         </button>
       </div>
       
-      <button onClick={(e) => { e.stopPropagation(); goToPrev(); }}
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-300 z-10 p-2 rounded-full hover:bg-white/10">
+      {/* Previous Button */}
+      <button 
+        onClick={(e) => { 
+          e.stopPropagation(); 
+          goToPrev(); 
+        }}
+        className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-300 z-10 p-2 rounded-full hover:bg-white/10 transition-colors"
+      >
         <ChevronLeft className="w-8 h-8" />
       </button>
       
-      <button onClick={(e) => { e.stopPropagation(); goToNext(); }}
-        className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-300 z-10 p-2 rounded-full hover:bg-white/10">
+      {/* Next Button */}
+      <button 
+        onClick={(e) => { 
+          e.stopPropagation(); 
+          goToNext(); 
+        }}
+        className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-300 z-10 p-2 rounded-full hover:bg-white/10 transition-colors"
+      >
         <ChevronRight className="w-8 h-8" />
       </button>
       
-      <div className="relative max-w-7xl max-h-[80vh] w-full h-full flex items-center justify-center mt-16"
-        onClick={(e) => e.stopPropagation()}>
-        <img src={images[currentImageIndex]} alt={`Project image ${currentImageIndex + 1}`}
-          className="max-w-full max-h-full object-contain rounded-lg" />
+      {/* Main Image Container */}
+      <div 
+        className="relative max-w-7xl max-h-[80vh] w-full h-full flex items-center justify-center mt-16"
+        onClick={(e) => e.stopPropagation()} // Prevent closing when clicking image
+      >
+        <img 
+  src={images[currentImageIndex]}
+  alt={`Project image ${currentImageIndex + 1}`}
+  className="max-w-full max-h-full object-contain rounded-lg"
+/>
       </div>
       
       {/* Thumbnail Strip */}
-      <div className="absolute bottom-0 left-0 right-0 bg-black/50 backdrop-blur-sm p-4">
+      <div 
+        className="absolute bottom-0 left-0 right-0 bg-black/50 backdrop-blur-sm p-4"
+        onClick={(e) => e.stopPropagation()} // Prevent closing when clicking thumbnails
+      >
         <div className="flex items-center gap-2 overflow-x-auto max-w-6xl mx-auto">
           {images.map((img, idx) => (
-            <div key={idx} 
-              onClick={(e) => { e.stopPropagation(); setCurrentImageIndex(idx); }}
+            <div 
+              key={idx} 
+              onClick={(e) => { 
+                e.stopPropagation(); 
+                setCurrentImageIndex(idx); 
+              }}
               className={`relative w-20 h-14 rounded overflow-hidden flex-shrink-0 cursor-pointer border-2 transition-all ${
                 currentImageIndex === idx ? 'border-white scale-110' : 'border-transparent opacity-60 hover:opacity-100'
-              }`}>
-              <img src={img} alt={`Thumb ${idx + 1}`}
-                className="w-full h-full object-cover" />
+              }`}
+            >
+              <img 
+                src={img} 
+                alt={`Thumb ${idx + 1}`}
+                className="w-full h-full object-cover" 
+              />
               <div className="absolute bottom-1 right-1 bg-black/70 text-white text-xs px-1 rounded">
                 {idx + 1}
               </div>
@@ -2985,7 +3098,7 @@ const ProjectsSection = () => {
   // Helper function to get project image
   const getProjectImage = (project) => {
     if (project.assets && project.assets.images && project.assets.images.length > 0) {
-      return project.assets.images[0];
+    return project.assets.images[0]
     }
     return 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
   };
@@ -3076,7 +3189,7 @@ const ProjectsSection = () => {
                 {/* Project Image with Overlay */}
                 <div className="relative h-52 overflow-hidden">
                   <img 
-                    src={getProjectImage(project)} 
+                    src={getProjectImage(project)}
                     alt={project.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
@@ -3643,7 +3756,7 @@ const Footer = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  return (
+   return (
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       className={`fixed bottom-8 right-8 p-3 rounded-full shadow-lg transition-all duration-300 z-40 flex items-center justify-center ${
@@ -3661,11 +3774,10 @@ const Footer = () => {
     </button>
   );
 };
-  
-  return (
+
+return (
     <div className="min-h-screen">
       <CookieConsentBanner />
-      
       <NavBar />
       {renderSection()}
       <ScrollToTop colors={colors} />
@@ -3761,7 +3873,7 @@ const Footer = () => {
                     setCurrentImageIndex(idx); 
                     setLightboxOpen(true); 
                   }}>
-                  <img src={img} 
+                  <img src={img}
                     alt={`${selectedProject.title} - Image ${idx + 1}`}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
@@ -3876,12 +3988,11 @@ const Footer = () => {
     images={selectedProject.assets.images}
     currentIndex={currentImageIndex}
     onClose={() => setLightboxOpen(false)}
+
   />
 )}
     </div>
   );
 };
-
-
 
 export default Portfolio;
