@@ -1030,21 +1030,21 @@ const Portfolio = () => {
       // Assets (from second code)
       assets: {
           images: [
-        "/files/Screenshot 2025-12-24 141837.png",
-        "/files/Screenshot 2026-01-14 141151.png",
-        "/files/Screenshot 2025-12-24 142024.png",
-        "/files/Screenshot 2026-01-14 095602.png",
-        "/files/Screenshot 2025-12-24 142550.png",
-        "/files/Screenshot 2026-01-15 160929.png",
-        "/files/Screenshot 2025-12-24 142641.png",
-        "/files/Screenshot 2025-12-24 143543.png",
-        "/files/Screenshot 2025-12-24 143612.png",
-        "/files/Screenshot 2025-12-24 155130.png",
-        "/files/Screenshot 2025-12-24 155913.png",
-        "/files/Screenshot 2025-12-24 160242.png",
-        "/files/Screenshot 2025-12-26 172057.png",
-        "/files/Screenshot 2025-12-26 172129.png",
-        "/files/Screenshot 2025-12-26 172226.png"
+        "/files/Screenshot 2025-12-24 141837.webp",
+        "/files/Screenshot 2026-01-14 141151.webp",
+        "/files/Screenshot 2025-12-24 142024.webp",
+        "/files/Screenshot 2026-01-14 095602.webp",
+        "/files/Screenshot 2025-12-24 142550.webp",
+        "/files/Screenshot 2026-01-15 160929.webp",
+        "/files/Screenshot 2025-12-24 142641.webp",
+        "/files/Screenshot 2025-12-24 143543.webp",
+        "/files/Screenshot 2025-12-24 143612.webp",
+        "/files/Screenshot 2025-12-24 155130.webp",
+        "/files/Screenshot 2025-12-24 155913.webp",
+        "/files/Screenshot 2025-12-24 160242.webp",
+        "/files/Screenshot 2025-12-26 172057.webp",
+        "/files/Screenshot 2025-12-26 172129.webp",
+        "/files/Screenshot 2025-12-26 172226.webp"
       ],
         documents: [
           { name: "Roadmap to 4.0.pptx", icon: Presentation, size: "4.3 MB", link: "/files/20240222_ContravesExtranetSolutions.pdf" }
@@ -1121,13 +1121,13 @@ const Portfolio = () => {
 
       assets: {
         images: [
-        "/files/Picture_1.png",
-        "/files/Picture 2.png",
-        "/files/Picture 3.png",
-        "/files/Picture 4.png",
-        "/files/Picture 5.png",
-        "/files/Grad.jpg",
-        "/files/Award.jpg"
+        "/files/Picture_1.webp",
+        "/files/Picture 2.webp",
+        "/files/Picture 3.webp",
+        "/files/Picture 4.webp",
+        "/files/Picture 5.webp",
+        "/files/Grad.webp",
+        "/files/Award.webp"
       ]
     }
     },
@@ -1229,12 +1229,12 @@ const Portfolio = () => {
 
   assets: {
     images: [
-      "/files/Screenshot 2026-01-08 at 10.46.04 AM.png",
-      "/files/Screenshot 2026-01-08 at 10.46.38 AM.png",
-      "/files/Screenshot 2026-01-08 at 10.46.47 AM.png",
-      "/files/Screenshot 2026-01-08 at 10.46.54 AM.png",
-      "/files/Screenshot 2026-01-08 at 10.47.06 AM.png",
-      "/files/Screenshot 2026-01-08 at 10.47.14 AM.png"
+      "/files/Screenshot 2026-01-08 at 10.46.04 AM.webp",
+      "/files/Screenshot 2026-01-08 at 10.46.38 AM.webp",
+      "/files/Screenshot 2026-01-08 at 10.46.47 AM.webp",
+      "/files/Screenshot 2026-01-08 at 10.46.54 AM.webp",
+      "/files/Screenshot 2026-01-08 at 10.47.06 AM.webp",
+      "/files/Screenshot 2026-01-08 at 10.47.14 AM.webp"
 
     ],
     documents: [
@@ -1317,8 +1317,8 @@ const Portfolio = () => {
       assets: {
         images: [
           "/files/UAUC22.gif",
-          "/files/Screen Shot 2015-08-21 at 9.42.08 AM.png",
-          "/files/Screenshot 2025-12-31 at 9.34.03 AM.jpg"
+          "/files/Screen Shot 2015-08-21 at 9.42.08 AM.webp",
+          "/files/Screenshot 2025-12-31 at 9.34.03 AM.webp"
         ],
         documents: [
           { name: "Record Management Closing Report.pdf", icon: FileText, size: "2.8 MB", link: "/files/LMC240316_Record Managment Closing Report.pdf" }
@@ -1393,11 +1393,11 @@ const Portfolio = () => {
 
       assets: {
         images: [
-          "/files/Screenshot 2025-12-24 at 3.19.20 PM.png",
-        "/files/02  Landing Page of WB.png",
-        "/files/Screenshot 2025-12-24 at 3.47.02 PM.png",
-        "/files/Screenshot 2025-12-24 at 3.48.30 PM.png",
-        "/files/Screenshot 2025-12-26 at 10.00.19 PM.png"
+          "/files/Screenshot 2025-12-24 at 3.19.20 PM.webp",
+        "/files/02  Landing Page of WB.webp",
+        "/files/Screenshot 2025-12-24 at 3.47.02 PM.webp",
+        "/files/Screenshot 2025-12-24 at 3.48.30 PM.webp",
+        "/files/Screenshot 2025-12-26 at 10.00.19 PM.webp"
         ],
         documents: [
           { name: "Record Management Closing Report.pdf", icon: FileText, size: "2.8 MB", link: "/files/LMC240316_Record Managment Closing Report.pdf" }
@@ -1472,12 +1472,12 @@ const Portfolio = () => {
 
       assets: {
         images: [
-          "/files/Screenshot 2025-12-26 at 5.33.01 PM.png",
-        "/files/Screenshot 2025-12-26 at 9.36.55 PM.png",
-        "/files/Screenshot 2025-12-26 at 9.37.07 PM.png",
-        "/files/Screenshot 2025-12-26 at 9.37.12 PM.png",
-        "/files/Screenshot 2025-12-26 at 9.43.34 PM.png",
-        "/files/Screenshot 2025-12-26 at 9.43.41 PM.png",
+          "/files/Screenshot 2025-12-26 at 5.33.01 PM.webp",
+        "/files/Screenshot 2025-12-26 at 9.36.55 PM.webp",
+        "/files/Screenshot 2025-12-26 at 9.37.07 PM.webp",
+        "/files/Screenshot 2025-12-26 at 9.37.12 PM.webp",
+        "/files/Screenshot 2025-12-26 at 9.43.34 PM.webp",
+        "/files/Screenshot 2025-12-26 at 9.43.41 PM.webp",
         ]
       }
     },
@@ -1545,8 +1545,8 @@ const Portfolio = () => {
 
       assets: {
         images: [
-          "/files/Screenshot 2025-12-26 at 10.02.21 PM.png",
-          "/files/Screenshot 2025-12-26 at 10.02.27 PM.png"
+          "/files/Screenshot 2025-12-26 at 10.02.21 PM.webp",
+          "/files/Screenshot 2025-12-26 at 10.02.27 PM.webp"
           
         ]
       }
@@ -1625,14 +1625,14 @@ const Portfolio = () => {
       assets: {
         images: [
           "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80",
-        "/files/Screenshot 2025-12-24 at 5.16.27 PM.png",
-        "/files/Screenshot 2025-12-24 at 4.48.04 PM.png",
-        "/files/Screenshot 2025-12-24 at 4.48.26 PM.png",
-        "/files/Screenshot 2025-12-24 at 4.48.31 PM.png",
-        "/files/Screenshot 2025-12-24 at 4.48.36 PM.png",
-        "/files/Picture 6.png",
-        "/files/Picture 7.png",
-        "/files/Picture 8.png"
+        "/files/Screenshot 2025-12-24 at 5.16.27 PM.webp",
+        "/files/Screenshot 2025-12-24 at 4.48.04 PM.webp",
+        "/files/Screenshot 2025-12-24 at 4.48.26 PM.webp",
+        "/files/Screenshot 2025-12-24 at 4.48.31 PM.webp",
+        "/files/Screenshot 2025-12-24 at 4.48.36 PM.webp",
+        "/files/Picture 6.webp",
+        "/files/Picture 7.webp",
+        "/files/Picture 8.webp"
         ],
         documents: [
           { name: "DFP MPO Website.pdf", icon: FileText, size: "4.5 MB", link: "/files/0804 DFPXMPO-Website.pdf" }
