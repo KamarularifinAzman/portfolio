@@ -1031,8 +1031,11 @@ const Portfolio = () => {
       assets: {
           images: [
         "/files/Screenshot 2025-12-24 141837.png",
+        "/files/Screenshot 2026-01-14 141151.png",
         "/files/Screenshot 2025-12-24 142024.png",
+        "/files/Screenshot 2026-01-14 095602.png",
         "/files/Screenshot 2025-12-24 142550.png",
+        "/files/Screenshot 2026-01-15 160929.png",
         "/files/Screenshot 2025-12-24 142641.png",
         "/files/Screenshot 2025-12-24 143543.png",
         "/files/Screenshot 2025-12-24 143612.png",
