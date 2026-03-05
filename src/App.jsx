@@ -1789,7 +1789,7 @@ const Portfolio = () => {
       title: 'Data Science (AI/ML) & Analytics',
       icon: <BarChart className="w-6 h-6" />,
       proficiency: 'Advanced',
-      yearsExperience: 3,
+      yearsExperience: 13,
       briefDescription: 'Applying mathematical and computational methods to extract insights from complex data, build predictive models, and enable data-driven decision-making.',
       whatThisMeans: 'This combines statistical rigor with business understanding—knowing which questions to ask matters more than which algorithms to apply.',
       technicalCapabilities: [
@@ -1819,8 +1819,8 @@ const Portfolio = () => {
       title: 'Cloud Architecture & Modern Infrastructure',
       icon: <Cloud className="w-6 h-6" />,
       proficiency: 'Advanced',
-      yearsExperience: 6,
-      briefDescription: 'Designing cloud-native and cloud-ready architectures that are scalable, cost-effective, and resilient.',
+      yearsExperience: 13,
+      briefDescription: 'Designing cloud-native and cloud-ready architectures that are scalable, cost-effective, resilient and secure.',
       whatThisMeans: 'Understanding when to lift-and-shift vs. re-architect, how to optimise costs, and how to build systems that grow with organisational needs.',
       technicalCapabilities: [
         {
