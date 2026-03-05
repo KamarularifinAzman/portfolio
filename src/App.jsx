@@ -1820,7 +1820,7 @@ const Portfolio = () => {
       icon: <Cloud className="w-6 h-6" />,
       proficiency: 'Advanced',
       yearsExperience: 13,
-      briefDescription: 'Designing cloud-native and cloud-ready architectures that are scalable, cost-effective, resilient and secure.',
+      briefDescription: 'Designing cloud-native and cloud-ready architectures that are scalable, fast (ms), cost-effective, resilient and secure.',
       whatThisMeans: 'Understanding when to lift-and-shift vs. re-architect, how to optimise costs, and how to build systems that grow with organisational needs.',
       technicalCapabilities: [
         {
