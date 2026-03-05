@@ -2154,7 +2154,7 @@ const allFrameworks = {
 
 // Certifications (from first code)
 const certifications = [
-  { name: "PMP® Project Management Professional - Scheduled", issuer: "Project Management Institute", year: "Feb-2026" },
+  { name: "PMP® Project Management Professional - Scheduled (ID 12413016)", issuer: "Project Management Institute", year: "Feb-2026" },
   { name: "AWS Cloud Practitioner Essentials", issuer: "Amazon Web Services", year: "2024" },
   { name: "Machine Learning for Business Challenges (AWS)", issuer: "Amazon Web Services", year: "2024" },
   { name: "Career Essentials in Cybersecurity", issuer: "Microsoft and LinkedIn", year: "2024" },
