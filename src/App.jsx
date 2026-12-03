@@ -336,7 +336,7 @@ const CookieConsentBanner = () => {
 // Replace the PrivacyPolicyModal component with this fixed version
 const PrivacyPolicyModal = ({ isOpen, onClose }) => {
   const [viewMode, setViewMode] = useState('summary');
-  const [pdfUrl, setPdfUrl] = useState('${import.meta.env.BASE_URL}files/PrivacyPolicy.pdf');
+  const [pdfUrl, setPdfUrl] = useState(`${import.meta.env.BASE_URL}files/PrivacyPolicy.pdf');
 
   // Handle cookie settings button
   const handleManageCookies = () => {
@@ -372,7 +372,7 @@ const PrivacyPolicyModal = ({ isOpen, onClose }) => {
           <iframe
             src={pdfUrl}
             className="w-full h-full min-h-[500px]"
-            title="Privacy Policy PDF"
+            title="Privacy Policy pdf`
             frameBorder="0"
           />
         ) : (
@@ -390,7 +390,7 @@ const PrivacyPolicyModal = ({ isOpen, onClose }) => {
         {pdfUrl && (
           <a
             href={pdfUrl}
-            download='${import.meta.env.BASE_URL}files/Privacy-Policy.pdf'
+            download=`${import.meta.env.BASE_URL}files/Privacy-Policy.pdf'
             className="px-4 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
           >
             <Download className="w-4 h-4" />
@@ -1030,24 +1030,24 @@ const Portfolio = () => {
       // Assets (from second code)
       assets: {
           images: [
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 141837.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2026-01-14 141151.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 142024.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2026-01-14 095602.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 142550.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2026-01-15 160929.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 142641.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 143543.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 143612.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 155130.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 155913.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 160242.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 172057.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 172129.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 172226.webp'
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 141837.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2026-01-14 141151.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 142024.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2026-01-14 095602.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 142550.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2026-01-15 160929.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 142641.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 143543.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 143612.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 155130.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 155913.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 160242.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 172057.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 172129.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 172226.webp`
       ],
         documents: [
-          { name: "Roadmap to 4.0.pptx", icon: Presentation, size: "4.3 MB", link: '${import.meta.env.BASE_URL}files/20240222_ContravesExtranetSolutions.pdf" }
+          { name: "Roadmap to 4.0.pptx", icon: Presentation, size: "4.3 MB", link: `${import.meta.env.BASE_URL}files/20240222_ContravesExtranetSolutions.pdf` }
         ]
       }
     },
@@ -1121,13 +1121,13 @@ const Portfolio = () => {
 
       assets: {
         images: [
-        '${import.meta.env.BASE_URL}files/Picture_1.webp',
-        '${import.meta.env.BASE_URL}files/Picture 2.webp',
-        '${import.meta.env.BASE_URL}files/Picture 3.webp',
-        '${import.meta.env.BASE_URL}files/Picture 4.webp',
-        '${import.meta.env.BASE_URL}files/Picture 5.webp',
-        '${import.meta.env.BASE_URL}files/Grad.webp',
-        '${import.meta.env.BASE_URL}files/Award.webp'
+        `${import.meta.env.BASE_URL}files/Picture_1.webp`,
+        `${import.meta.env.BASE_URL}files/Picture 2.webp`,
+        `${import.meta.env.BASE_URL}files/Picture 3.webp`,
+        `${import.meta.env.BASE_URL}files/Picture 4.webp`,
+        `${import.meta.env.BASE_URL}files/Picture 5.webp`,
+        `${import.meta.env.BASE_URL}files/Grad.webp`,
+        `${import.meta.env.BASE_URL}files/Award.webp`
       ]
     }
     },
@@ -1229,17 +1229,17 @@ const Portfolio = () => {
 
   assets: {
     images: [
-      '${import.meta.env.BASE_URL}files/Screenshot 2026-01-08 at 10.46.04 AM.webp',
-      '${import.meta.env.BASE_URL}files/Screenshot 2026-01-08 at 10.46.38 AM.webp',
-      '${import.meta.env.BASE_URL}files/Screenshot 2026-01-08 at 10.46.47 AM.webp',
-      '${import.meta.env.BASE_URL}files/Screenshot 2026-01-08 at 10.46.54 AM.webp',
-      '${import.meta.env.BASE_URL}files/Screenshot 2026-01-08 at 10.47.06 AM.webp',
-      '${import.meta.env.BASE_URL}files/Screenshot 2026-01-08 at 10.47.14 AM.webp'
+      `${import.meta.env.BASE_URL}files/Screenshot 2026-01-08 at 10.46.04 AM.webp`,
+      `${import.meta.env.BASE_URL}files/Screenshot 2026-01-08 at 10.46.38 AM.webp`,
+      `${import.meta.env.BASE_URL}files/Screenshot 2026-01-08 at 10.46.47 AM.webp`,
+      `${import.meta.env.BASE_URL}files/Screenshot 2026-01-08 at 10.46.54 AM.webp`,
+      `${import.meta.env.BASE_URL}files/Screenshot 2026-01-08 at 10.47.06 AM.webp`,
+      `${import.meta.env.BASE_URL}files/Screenshot 2026-01-08 at 10.47.14 AM.webp`
 
     ],
     documents: [
-          { name: "Coursework1.pdf", icon: FileText, size: "1.2 MB", link: '${import.meta.env.BASE_URL}files/250315_OAT5113_Test1_24006345.pdf" },
-          { name: "Coursework2.pdf", icon: FileText, size: "2.4 MB", link: '${import.meta.env.BASE_URL}files/250317_OAT5113_Test2_24006345.pdf" }
+          { name: `Coursework1.pdf`, icon: FileText, size: "1.2 MB", link: `${import.meta.env.BASE_URL}files/250315_OAT5113_Test1_24006345.pdf` },
+          { name: `Coursework2.pdf`, icon: FileText, size: "2.4 MB", link: `${import.meta.env.BASE_URL}files/250317_OAT5113_Test2_24006345.pdf` }
         ]
   }
 },
@@ -1316,12 +1316,12 @@ const Portfolio = () => {
 
       assets: {
         images: [
-          '${import.meta.env.BASE_URL}files/UAUC22.gif",
-          '${import.meta.env.BASE_URL}files/Screen Shot 2015-08-21 at 9.42.08 AM.webp',
-          '${import.meta.env.BASE_URL}files/Screenshot 2025-12-31 at 9.34.03 AM.webp'
+          `${import.meta.env.BASE_URL}files/UAUC22.gif`,
+          `${import.meta.env.BASE_URL}files/Screen Shot 2015-08-21 at 9.42.08 AM.webp`,
+          `${import.meta.env.BASE_URL}files/Screenshot 2025-12-31 at 9.34.03 AM.webp`
         ],
         documents: [
-          { name: "Record Management Closing Report.pdf", icon: FileText, size: "2.8 MB", link: '${import.meta.env.BASE_URL}files/LMC240316_Record Managment Closing Report.pdf" }
+          { name: `Record Management Closing Report.pdf`, icon: FileText, size: "2.8 MB", link: `${import.meta.env.BASE_URL}files/LMC240316_Record Managment Closing Report.pdf` }
         ]
       }
     },
@@ -1393,14 +1393,14 @@ const Portfolio = () => {
 
       assets: {
         images: [
-          '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 at 3.19.20 PM.webp',
-        '${import.meta.env.BASE_URL}files/02  Landing Page of WB.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 at 3.47.02 PM.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 at 3.48.30 PM.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 10.00.19 PM.webp'
+          `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 at 3.19.20 PM.webp`,
+        `${import.meta.env.BASE_URL}files/02  Landing Page of WB.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 at 3.47.02 PM.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 at 3.48.30 PM.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 10.00.19 PM.webp`
         ],
         documents: [
-          { name: "Record Management Closing Report.pdf", icon: FileText, size: "2.8 MB", link: '${import.meta.env.BASE_URL}files/LMC240316_Record Managment Closing Report.pdf" }
+          { name: `Record Management Closing Report.pdf`, icon: FileText, size: "2.8 MB", link: `${import.meta.env.BASE_URL}files/LMC240316_Record Managment Closing Report.pdf` }
         ]
       }
     },
@@ -1472,12 +1472,12 @@ const Portfolio = () => {
 
       assets: {
         images: [
-          '${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 5.33.01 PM.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 9.36.55 PM.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 9.37.07 PM.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 9.37.12 PM.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 9.43.34 PM.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 9.43.41 PM.webp',
+          `${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 5.33.01 PM.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 9.36.55 PM.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 9.37.07 PM.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 9.37.12 PM.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 9.43.34 PM.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 9.43.41 PM.webp`,
         ]
       }
     },
@@ -1545,8 +1545,8 @@ const Portfolio = () => {
 
       assets: {
         images: [
-          '${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 10.02.21 PM.webp',
-          '${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 10.02.27 PM.webp'
+          `${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 10.02.21 PM.webp`,
+          `${import.meta.env.BASE_URL}files/Screenshot 2025-12-26 at 10.02.27 PM.webp`
           
         ]
       }
@@ -1625,17 +1625,17 @@ const Portfolio = () => {
       assets: {
         images: [
           "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80",
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 at 5.16.27 PM.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 at 4.48.04 PM.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 at 4.48.26 PM.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 at 4.48.31 PM.webp',
-        '${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 at 4.48.36 PM.webp',
-        '${import.meta.env.BASE_URL}files/Picture 6.webp',
-        '${import.meta.env.BASE_URL}files/Picture 7.webp',
-        '${import.meta.env.BASE_URL}files/Picture 8.webp'
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 at 5.16.27 PM.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 at 4.48.04 PM.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 at 4.48.26 PM.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 at 4.48.31 PM.webp`,
+        `${import.meta.env.BASE_URL}files/Screenshot 2025-12-24 at 4.48.36 PM.webp`,
+        `${import.meta.env.BASE_URL}files/Picture 6.webp`,
+        `${import.meta.env.BASE_URL}files/Picture 7.webp`,
+        `${import.meta.env.BASE_URL}files/Picture 8.webp`
         ],
         documents: [
-          { name: "DFP MPO Website.pdf", icon: FileText, size: "4.5 MB", link: '${import.meta.env.BASE_URL}files/0804 DFPXMPO-Website.pdf" }
+          { name: `DFP MPO Website.pdf`, icon: FileText, size: "4.5 MB", link: `${import.meta.env.BASE_URL}files/0804 DFPXMPO-Website.pdf` }
         ]
       }
     }
