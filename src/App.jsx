@@ -336,7 +336,7 @@ const CookieConsentBanner = () => {
 // Replace the PrivacyPolicyModal component with this fixed version
 const PrivacyPolicyModal = ({ isOpen, onClose }) => {
   const [viewMode, setViewMode] = useState('summary');
-  const [pdfUrl, setPdfUrl] = useState(`${import.meta.env.BASE_URL}files/PrivacyPolicy.pdf');
+  const [pdfUrl, setPdfUrl] = useState(`${import.meta.env.BASE_URL}files/PrivacyPolicy.pdf`);
 
   // Handle cookie settings button
   const handleManageCookies = () => {
