@@ -795,7 +795,7 @@ const Portfolio = () => {
         'Relevant Courses: Machine Learning Analytics, Real-time Analytics, Digital Analytics, IT Governance',
         'Dissertation: SMR Φ*: Cyber-Physical System Optimisation for Flexible Operation in Market Responsive Energy Systems'
       ],
-      dissertationLink: 'https://gray-river-012fc1a00.3.azurestaticapps.net',
+      dissertationLink: 'https://kamarularifinazman.github.io/smr-digital-twin/',
       color: colors.primary,
       icon: <GraduationCap className="w-5 h-5" />
     },
@@ -1116,7 +1116,7 @@ const Portfolio = () => {
       },
 
       links: [
-        { name: "View Research Paper & Dashboard", url: "https://gray-river-012fc1a00.3.azurestaticapps.net/", icon: ExternalLink }
+        { name: "View Research Paper & Dashboard", url: "https://kamarularifinazman.github.io/smr-digital-twin/", icon: ExternalLink }
       ],
 
       assets: {
@@ -3564,12 +3564,12 @@ const SkillsSection = () => (
               <Database className="w-6 h-6" style={{ color: colors.primary }} />
             </div>
             <h3 className="font-bold mb-2" style={{ color: colors.dark }}>Research Portfolio</h3>
-            <a href="https://gray-river-012fc1a00.3.azurestaticapps.net" target="_blank" rel="noopener noreferrer" 
+            <a href="https://kamarularifinazman.github.io/smr-digital-twin/" target="_blank" rel="noopener noreferrer" 
               className="block mb-2 hover:underline" style={{ color: colors.primary }}>
               Interactive Dashboard
             </a>
             <div className="mt-4 pt-4 border-t" style={{ borderColor: colors.border }}>
-              <a href="https://gray-river-012fc1a00.3.azurestaticapps.net" target="_blank" rel="noopener noreferrer"
+              <a href="https://kamarularifinazman.github.io/smr-digital-twin/" target="_blank" rel="noopener noreferrer"
                 className="block w-full px-4 py-2 text-sm font-medium rounded-lg text-center transition-all hover:shadow-sm"
                 style={{ background: `linear-gradient(135deg, ${colors.primary}, ${colors.accent})`, color: 'white' }}>
                 View Research
@@ -3701,7 +3701,7 @@ const Footer = () => {
               className="flex items-center gap-2 hover:text-white transition-colors">
               <Linkedin className="w-4 h-4" /> <span>LinkedIn</span>
             </a>
-            <a href="https://gray-river-012fc1a00.3.azurestaticapps.net" target="_blank" rel="noopener noreferrer"
+            <a href="https://kamarularifinazman.github.io/smr-digital-twin/" target="_blank" rel="noopener noreferrer"
               className="flex items-center gap-2 hover:text-white transition-colors">
               <Database className="w-4 h-4" /> <span>Research</span>
             </a>
