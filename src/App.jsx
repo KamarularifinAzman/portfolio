@@ -1,4 +1,4 @@
-//src/App,jsx
+// src/App.jsx
 import React, { useState, useEffect, useRef } from 'react';
 
 import { 
@@ -372,7 +372,7 @@ const PrivacyPolicyModal = ({ isOpen, onClose }) => {
           <iframe
             src={pdfUrl}
             className="w-full h-full min-h-[500px]"
-            title="Privacy Policy pdf`
+            title="Privacy Policy PDF"
             frameBorder="0"
           />
         ) : (
@@ -390,7 +390,7 @@ const PrivacyPolicyModal = ({ isOpen, onClose }) => {
         {pdfUrl && (
           <a
             href={pdfUrl}
-            download=`${import.meta.env.BASE_URL}files/Privacy-Policy.pdf'
+            download={`${import.meta.env.BASE_URL}files/PrivacyPolicy.pdf`}
             className="px-4 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
           >
             <Download className="w-4 h-4" />
